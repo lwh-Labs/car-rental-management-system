@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:replace="header::common"></div>
+    <style>
+        .center {
+            width: 1000px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+<form class="center" action="/rent/update" method="post">
+    <input type="hidden" name="id" th:value="${rent.id}">
+    <div class="form-group">
+        <label>车牌</label>
+        <input type="text" class="form-control" name="carp" th:value="${rent.carp}">
+    </div>
+    <div class="form-group">
+        <label>型号</label>
+        <input type="text" class="form-control" name="carid" th:value="${rent.carid}">
+    </div>
+    <div class="form-group">
+        <label>租用人</label>
+        <input type="text" class="form-control" name="name" th:value="${rent.name}">
+    </div>
+    <div class="form-group">
+        <label>租用日期</label>
+        <input type="text" class="form-control" name="start" th:value="${rent.start}">
+    </div>
+    <div class="form-group">
+        <label>结束日期</label>
+        <input type="text" class="form-control" name="endl" th:value="${rent.endl}">
+    </div>
+    <div class="form-group">
+        <label>支付金额</label>
+        <input type="text" class="form-control" name="post" th:value="${rent.post}">
+    </div>
+    <div class="form-group">
+        <label>状态</label>
+        <input type="radio" name="status" value="1" th:checked="|${rent.status==1}|"/>已付款
+        <input type="radio" name="status" value="2" th:checked="|${rent.status==2}|"/>未付款
+    </div>
+    <input class="btn btn-primary" type="submit" value="修改">
+</form>
+</body>
+</html>

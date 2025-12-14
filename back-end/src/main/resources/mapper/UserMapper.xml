@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lwh.springboot.mapper.UserMapper">
+    <update id="update" parameterType="User">
+        UPDATE user SET name=#{name},password=#{password},role=#{role},nick_name=#{nickName},email=#{email},phone=#{phone},image=#{image},status=#{status}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="Integer">
+        DELETE FROM user WHERE id=#{id}
+    </delete>
+    <delete id="deleteAll">
+        DELETE FROM user WHERE
+        id IN
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="selectAll" resultType="User">
+        SELECT id,`name`,`password`,role,nick_name,email,phone,image,`status`,deleted,gmt_create,gmt_modified
+        FROM `user`
+    </select>
+    <select id="selectById" resultType="User">
+        SELECT id,`name`,`password`,role,nick_name,email,phone,image,`status`,deleted,gmt_create,gmt_modified
+        FROM `user`
+        WHERE id=#{id}
+    </select>
+    <insert id="add" parameterType="User">
+        INSERT INTO user(`name`,`password`,role,nick_name,email,phone,image)
+        VALUES (#{name},#{password},#{role},#{nickName},#{email},#{phone},#{image})
+    </insert>
+    <select id="login" resultType="User">
+        SELECT id,`name`,`password`,role,nick_name,email,phone,image,`status`,deleted,gmt_create,gmt_modified
+        FROM `user`
+        WHERE name=#{name} AND password=#{password}
+    </select>
+    <select id="selectByPage" resultType="User">
+        SELECT id,`name`,`password`,role,nick_name,email,phone,image,`status`,deleted,gmt_create,gmt_modified
+        FROM `user`
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name},'%')
+            </if>
+            <if test="phone != null and phone != ''">
+                and phone = #{phone}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+        LIMIT #{offset},#{pageSize}
+    </select>
+    <select id="selectTotalCount" resultType="Integer">
+        SELECT count(*)FROM user
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name},'%')
+            </if>
+            <if test="phone != null and phone != ''">
+                and phone = #{phone}
+            </if>
+            <if test="status != null">
+                and status = #{status}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByPageById" resultType="com.lwh.springboot.pojo.entity.User">
+        SELECT id,`name`,`password`,role,nick_name,email,phone,image,`status`,deleted,gmt_create,gmt_modified
+        FROM `user`
+        where user.id=#{id}
+                 LIMIT #{offset},#{pageSize}
+    </select>
+
+    <select id="selectTotalCountById" resultType="int">
+ SELECT count(*)FROM user where user.id=#{id}
+    </select>
+
+    <insert id="regist">
+        INSERT INTO `user` (name,password,role,phone) VALUES (#{name},#{password},#{role},#{phone});
+    </insert>
+</mapper>

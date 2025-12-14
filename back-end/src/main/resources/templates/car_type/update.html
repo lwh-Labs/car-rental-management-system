@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:replace="header::common"></div>
+    <style>
+        .center {
+            width: 1000px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+<form class="center" action="/carType/update" method="post">
+    <input type="hidden" name="id" th:value="${carType.id}">
+    <div class="form-group">
+        <label>汽车分类名</label>
+        <input type="text" class="form-control" name="name" th:value="${carType.name}">
+    </div>
+    <input class="btn btn-primary" type="submit" value="修改">
+</form>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:replace="header::common"></div>
+    <style>
+        .center {
+            width: 1000px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+<form class="center" action="/car/add" method="post">
+    <div class="form-group">
+        <label>车牌</label>
+        <input type="text" class="form-control" name="carp">
+    </div>
+    <div class="form-group">
+        <label>型号</label>
+        <select class="form-control" name="carid">
+            <option th:each="carType:${list}" th:value="${carType.id}" th:text="${carType.name}">奔驰</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>照片</label>
+        <div class="layui-input-block">
+            <div class="layui-upload">
+                <div class="layui-upload-list">
+                    <img width="100px" height="100px" class="layui-upload-img" id="demo1">
+                    <input type="hidden" name="image" id="imageId">
+                    <p id="demoText"></p>
+                </div>
+                <button type="button" class="layui-btn" id="test1">上传图片</button>
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label>价值(万)</label>
+        <input type="text" class="form-control" name="value">
+    </div>
+    <div class="form-group">
+        <label>已跑里程(公里)</label>
+        <input type="text" class="form-control" name="count">
+    </div>
+    <div class="form-group">
+        <label>租金</label>
+        <input type="text" class="form-control" name="rent">
+    </div>
+    <div class="form-group">
+        <label>押金</label>
+        <input type="text" class="form-control" name="deposit">
+    </div>
+    <div class="form-group">
+        <label>状态</label>
+        <input type="radio" name="status" value="1" />未出租
+        <input type="radio" name="status" value="2" checked=""/>已出租
+    </div>
+    <div class="form-group">
+        <label>详细内容</label>
+        <textarea id="content" rows="15" class="form-control" style="min-width: 100%" name="content"></textarea>
+    </div>
+    <input class="btn btn-primary" type="submit" value="添加">
+</form>
+<script type="text/javascript" th:src="@{/static/kindeditor/kindeditor.js}"></script>
+
+<script>
+    KindEditor.ready(function() {
+        var kindEditorParams = {
+            afterBlur: function() {
+                this.sync();
+            }
+        };
+        KindEditor.create('#content', kindEditorParams);
+    });
+    layui.use(['upload'], function() {
+        var upload = layui.upload;
+
+        //常规使用 - 普通图片上传
+        var uploadInst = upload.render({
+            elem: '#test1'
+            ,url: '/upload/uploadImage' //此处用的是第三方的 http 请求演示，实际使用时改成您自己的上传接口即可。
+            ,before: function(obj){
+                //预读本地文件示例，不支持ie8
+                obj.preview(function(index, file, result){
+                    $('#demo1').attr('src', result); //图片链接（base64）
+                });
+            }
+            ,done: function(result){
+                if (result.ok) {
+                    $('#imageId').val(result.data);
+                    $('#demoText').html(''); //置空上传失败的状态
+                } else {
+                    mylayer.errorMsg(result.msg);
+                }
+            }
+            ,error: function(){
+                //演示失败状态，并实现重传
+                var demoText = $('#demoText');
+                demoText.html('<span style="color: #FF5722;">上传失败</span> <a class="layui-btn layui-btn-xs demo-reload">重试</a>');
+                demoText.find('.demo-reload').on('click', function(){
+                    uploadInst.upload();
+                });
+            }
+        });
+
+    });
+</script>
+</body>
+</html>

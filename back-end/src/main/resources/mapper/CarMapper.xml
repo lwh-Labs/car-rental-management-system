@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lwh.springboot.mapper.CarMapper">
+    <update id="update" parameterType="Car">
+        UPDATE car SET carp=#{carp},carid=#{carid},image=#{image},value=#{value},count=#{count},rent=#{rent},deposit=#{deposit},status=#{status},content=#{content}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="Integer">
+        DELETE FROM car WHERE id=#{id}
+    </delete>
+    <delete id="deleteAll">
+        DELETE FROM car WHERE
+        id IN
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="selectAll" resultType="Car">
+        SELECT id,carp,carid,image,value,count,rent,deposit,status,content,deleted,gmt_create,gmt_modified
+        FROM `car`
+    </select>
+    <select id="selectById" resultType="Car">
+        SELECT id,carp,carid,image,value,count,rent,deposit,status,content,deleted,gmt_create,gmt_modified
+        FROM `car`
+        WHERE id=#{id}
+    </select>
+    <select id="selectByPage" resultType="CarVO">
+        SELECT car.id,car.carp,car.carid,car.image,car.value,car.count,car.rent,car.deposit,car_type.name AS type_name,car.status,car.content,car.deleted,car.gmt_create,car.gmt_modified
+        FROM car INNER JOIN car_type
+                            ON car.carid=car_type.id
+                            <where>
+                                <if test="carp != null and carp != ''">
+                                    AND car.carp LIKE CONCAT('%', #{carp}, '%')
+                                </if>
+                                <if test="carid != null and carid != 0 ">
+                                    AND car.carid = #{carid}
+                                </if>
+                                <if test="rent != null and rent!=0">
+                                    AND car.rent = #{rent}
+                                </if>
+                                <if test="status != null and status!=3" >
+                                    AND car.status = #{status}
+                                </if>
+                            </where>
+
+            LIMIT #{offset},#{pageSize}
+    </select>
+    <select id="selectTotalCount" resultType="Integer">
+        SELECT count(*)FROM car
+        <where>
+                                <if test="carp != null and carp != ''">
+                                    AND car.carp LIKE CONCAT('%', #{carp}, '%')
+                                </if>
+                                <if test="carid != null and carid != 0 ">
+                                    AND car.carid = #{carid}
+                                </if>
+                                <if test="rent != null and rent!=0">
+                                    AND car.rent = #{rent}
+                                </if>
+                                <if test="status != null and status!=3">
+                                    AND car.status = #{status}
+                                </if>
+                            </where>
+    </select>
+    <insert id="add" parameterType="Car">
+        INSERT INTO car(carp,carid,image,value,count,rent,deposit,status,content)
+        VALUES (#{carp},#{carid},#{image},#{value},#{count},#{rent},#{deposit},#{status},#{content})
+    </insert>
+</mapper>

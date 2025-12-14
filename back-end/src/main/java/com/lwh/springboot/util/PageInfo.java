@@ -1,0 +1,25 @@
+package com.lwh.springboot.util;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+/**
+ * 封装分页相关的信息
+ */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class PageInfo<T> {
+    //当前也数据集合
+    //private List<User> list;
+    private List<T> list;
+    //一共有多少页
+    private Integer totalPage;
+    //当前是第几页
+    private Integer pageNo;
+    //一页有多少条数据
+    private Integer pageSize;
+}

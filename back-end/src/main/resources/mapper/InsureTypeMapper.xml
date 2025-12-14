@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lwh.springboot.mapper.InsureTypeMapper">
+    <update id="update" parameterType="InsureType">
+        UPDATE insure_type SET name=#{name}
+        WHERE id=#{id}
+    </update>
+    <delete id="deleteById" parameterType="Integer">
+        DELETE FROM insure_type WHERE id=#{id}
+    </delete>
+    <delete id="deleteAll">
+        DELETE FROM insure_type WHERE
+        id IN
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="selectAll" resultType="InsureType">
+        SELECT id,name,address,phone1,phone2
+        FROM `insure_type`
+    </select>
+    <select id="selectById" resultType="InsureType">
+        SELECT id,name,address,phone1,phone2
+        FROM `insure_type`
+        WHERE id=#{id}
+    </select>
+    <select id="selectByPage" resultType="InsureType">
+        SELECT id,name,address,phone1,phone2
+        FROM `insure_type`
+                 LIMIT #{offset},#{pageSize}
+    </select>
+    <select id="selectTotalCount" resultType="Integer">
+        SELECT count(*)FROM insure_type
+    </select>
+    <insert id="add" parameterType="InsureType">
+        INSERT INTO insure_type(name)
+        VALUES (#{name})
+    </insert>
+    <select id="selectInsureTypeCount" resultType="InsureTypeCountVO">
+        SELECT insure_type.name,COUNT(*) AS `value`
+        FROM insure INNER JOIN insure_type
+                            ON insure.typeid=insure_type.id
+        GROUP BY insure_type.id
+    </select>
+</mapper>

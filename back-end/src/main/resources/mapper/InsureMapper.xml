@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lwh.springboot.mapper.InsureMapper">
+    <select id="selectAll" resultType="Insure">
+        SELECT id,name,carid,start,end,money,typeid
+        FROM `insure`
+    </select>
+
+    <select id="selectById" resultType="Insure">
+        SELECT id,name,carid,start,end,money,typeid
+        FROM `insure`
+        WHERE id=#{id}
+    </select>
+
+    <!--void deleteById(Integer id);-->
+    <delete id="deleteById" parameterType="Integer">
+        DELETE FROM insure WHERE id=#{id}
+    </delete>
+    
+    <delete id="deleteAll">
+        DELETE FROM insure WHERE
+        id IN
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- void add(Insure insure);-->
+    <insert id="add" parameterType="Insure">
+        INSERT INTO insure(`name`,carid,start,end,money,typeid)
+        VALUES (#{name},#{carid},#{start},#{end},#{money},#{typeid})
+    </insert>
+
+    <!-- void update(Insure insure);-->
+    <update id="update" parameterType="Insure">
+        UPDATE insure SET name=#{name},carid=#{carid},start=#{start},end=#{end},money=#{money},typeid=#{typeid}
+        WHERE id=#{id}
+    </update>
+
+    <!--List<Insure> selectByPage(int offset, Integer pageSize);-->
+    <select id="selectByPage" resultType="InsureVO">
+        SELECT i.id,i.name,i.carid,i.start,i.end,i.money,i.typeid,it.name AS type_name
+        FROM insure AS i INNER JOIN insure_type AS it
+                                  ON i.typeid=it.id
+            LIMIT #{offset},#{pageSize}
+    </select>
+
+    <!--int selectTotalCount();-->
+    <select id="selectTotalCount" resultType="Integer">
+        SELECT count(*) FROM insure
+    </select>
+</mapper>

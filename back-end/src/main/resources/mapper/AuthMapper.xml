@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lwh.springboot.mapper.AuthMapper">
+
+    <select id="selectAll" resultType="Auth">
+        SELECT id,name,path,role,status,deleted,gmt_create,gmt_modified
+        FROM `auth`
+    </select>
+    <select id="selectById" resultType="Auth">
+        SELECT id,name,path,role,status,deleted,gmt_create,gmt_modified
+        FROM `auth`
+        WHERE id=#{id}
+    </select>
+    <delete id="deleteById" parameterType="Integer">
+        DELETE FROM auth WHERE id=#{id}
+    </delete>
+    <delete id="deleteAll">
+        DELETE FROM auth WHERE
+        id IN
+        <foreach collection="array" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+    <insert id="add" parameterType="Auth">
+        INSERT INTO auth(name, path,role,status)
+        VALUES (#{name},#{path},#{role},#{status})
+    </insert>
+    <update id="update" parameterType="Auth">
+        UPDATE auth SET name=#{name},path=#{path},role=#{role},status=#{status}
+        WHERE id=#{id}
+    </update>
+    <select id="selectByPage" resultType="Auth">
+        SELECT id,name,path,role,status,deleted,gmt_create,gmt_modified
+        FROM `auth`
+        ORDER BY role
+            LIMIT #{offset},#{pageSize}
+    </select>
+    <select id="selectByRoleId" resultType="Auth">
+        SELECT id,name,path,role,status,deleted,gmt_create,gmt_modified
+        FROM `auth`
+        WHERE role=#{role} AND status=1
+    </select>
+    <select id="selectTotalCount" resultType="Integer">
+        SELECT count(*) FROM auth
+    </select>
+</mapper>
